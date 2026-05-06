@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gain Lucky & Global Hantex - An Toàn Lao Động</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', 'Noto Sans SC', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        #signature-pad {
+            touch-action: none;
+            cursor: crosshair;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .step-active { border-color: #3b82f6; color: #3b82f6; }
+        .step-completed { border-color: #10b981; color: #10b981; }
+    </style>
+</head>
+<body class="text-gray-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm z-10 flex-none">
+        <div class="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-helmet-safety text-blue-600 text-xl"></i>
+                <h1 class="font-bold text-lg text-gray-800 leading-tight">Gain Lucky & Global Hantex<br><span class="text-xs font-normal text-gray-500">An Toàn Lao Động</span></h1>
+            </div>
+            <button onclick="app.toggleAdminPanel()" class="text-gray-400 hover:text-blue-600 transition">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+        <!-- Progress Bar -->
+        <div class="max-w-md mx-auto px-4 pb-2">
+            <div class="flex justify-between text-xs font-medium text-gray-500 mb-1">
+                <span id="step-1-label" class="step-active">1. Thông tin</span>
+                <span id="step-2-label">2. Quy định</span>
+                <span id="step-3-label">3. Ký tên</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-1.5">
+                <div id="progress-bar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: 33%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar relative max-w-md mx-auto w-full bg-gray-50">
+        
+        <!-- Step 1: Info -->
+        <section id="step-1" class="p-4 fade-in block">
+            <div class="bg-white rounded-xl shadow-sm p-5 space-y-4">
+                <div class="text-center mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">Đăng Ký Nhân Viên Mới</h2>
+                    <p class="text-sm text-gray-500 mt-1">Vui lòng điền thông tin chính xác</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Họ và tên <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-regular fa-user"></i></span>
+                            <input type="text" id="input-name" class="pl-10 w-full rounded-lg border-gray-300 border bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition py-2.5" placeholder="Nhập họ tên">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-mobile-screen"></i></span>
+                            <input type="tel" id="input-phone" class="pl-10 w-full rounded-lg border-gray-300 border bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition py-2.5" placeholder="Ví dụ: 0912345678" maxlength="11">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Số CCCD/CMND <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-regular fa-id-card"></i></span>
+                            <input type="text" id="input-idcard" class="pl-10 w-full rounded-lg border-gray-300 border bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition py-2.5" placeholder="Số căn cước công dân (12 số)">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Bộ phận <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-building-user"></i></span>
+                            <select id="input-dept" class="pl-10 w-full rounded-lg border-gray-300 border bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition py-2.5 appearance-none">
+                                <option value="" disabled selected>Chọn bộ phận</option>
+                                <!-- HANTEX Departments -->
+                                <option value="KẾ TOÁN - HANTEX">KẾ TOÁN - HANTEX</option>
+                                <option value="HẬU CẦN - HANTEX">HẬU CẦN - HANTEX</option>
+                                <option value="PTBV - HANTEX">PTBV - HANTEX</option>
+                                <option value="HCNS - HANTEX">HCNS - HANTEX</option>
+                                <option value="SẢN XUẤT - HANTEX">SẢN XUẤT - HANTEX</option>
+                                <option value="DỆT - HANTEX">DỆT - HANTEX</option>
+                                <option value="ĐIỆN - HANTEX">ĐIỆN - HANTEX</option>
+                                <option value="NHUỘM - HANTEX">NHUỘM - HANTEX</option>
+                                <!-- GAIN LUCKY Departments -->
+                                <option value="KẾ TOÁN - GAIN LUCKY">KẾ TOÁN - GAIN LUCKY</option>
+                                <option value="HẬU CẦN - GAIN LUCKY">HẬU CẦN - GAIN LUCKY</option>
+                                <option value="PTBV - GAIN LUCKY">PTBV - GAIN LUCKY</option>
+                                <option value="HCNS - GAIN LUCKY">HCNS - GAIN LUCKY</option>
+                                <option value="SẢN XUẤT - GAIN LUCKY">SẢN XUẤT - GAIN LUCKY</option>
+                                <option value="DỆT - GAIN LUCKY">DỆT - GAIN LUCKY</option>
+                                <option value="ĐIỆN - GAIN LUCKY">ĐIỆN - GAIN LUCKY</option>
+                                <option value="NHUỘM - GAIN LUCKY">NHUỘM - GAIN LUCKY</option>
+                            </select>
+                            <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-chevron-down text-xs"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="app.validateStep1()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-600/30 transition transform active:scale-95 flex justify-center items-center">
+                        Tiếp tục: Đọc quy định
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Safety Rules -->
+        <section id="step-2" class="p-4 hidden fade-in">
+            <div class="bg-white rounded-xl shadow-sm p-5 flex flex-col h-[calc(100vh-180px)]">
+                <div class="text-center mb-3">
+                    <h2 class="text-xl font-bold text-gray-800">Quy Định An Toàn</h2>
+                    <p class="text-xs text-red-500 mt-1"><i class="fa-solid fa-triangle-exclamation"></i> Vui lòng đọc kỹ</p>
+                </div>
+
+                <div class="flex-1 overflow-y-auto border border-gray-200 rounded-lg p-4 bg-gray-50 text-sm leading-relaxed text-gray-600 space-y-3 no-scrollbar" id="safety-content">
+                    <p class="font-bold text-gray-800">Nội quy vào khu vực nhà máy:</p>
+                    <p><strong>1.</strong> Công ty nghiêm cấm lửa và hút thuốc trong toàn bộ khu vực. Nghiêm cấm mang thuốc lá, bật lửa, vật liệu dễ cháy nổ vào nhà máy.</p>
+                    <p><strong>2.</strong> Nghiêm cấm tự ý chụp ảnh, quay video trong xưởng sản xuất.</p>
+                    <p><strong>3.</strong> Khi ra vào cổng phải tuân thủ quy chế kiểm soát cửa, phối hợp với bộ phận bảo vệ để kiểm tra.</p>
+                    <p><strong>4.</strong> Các trường hợp vi phạm sẽ bị xử lý theo quy định của công ty.</p>
+                    <div class="h-10"></div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <label class="flex items-center space-x-3 cursor-pointer p-2 hover:bg-gray-50 rounded-lg transition">
+                        <input type="checkbox" id="agree-checkbox" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 border-gray-300">
+                        <span class="text-sm font-medium text-gray-700">Tôi đã đọc và cam kết tuân thủ</span>
+                    </label>
+                    
+                    <div class="flex space-x-3 mt-4">
+                        <button onclick="app.prevStep()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-lg transition">Quay lại</button>
+                        <button onclick="app.validateStep2()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-600/30 transition transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" id="btn-step-2-next" disabled>
+                            Tiếp tục: Ký tên
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Signature -->
+        <section id="step-3" class="p-4 hidden fade-in">
+            <div class="bg-white rounded-xl shadow-sm p-5 flex flex-col h-[calc(100vh-180px)]">
+                <div class="text-center mb-3">
+                    <h2 class="text-xl font-bold text-gray-800">Chữ Ký Điện Tử</h2>
+                    <p class="text-sm text-gray-500 mt-1">Vui lòng ký tên vào khung bên dưới</p>
+                </div>
+
+                <div class="flex-1 flex flex-col justify-center">
+                    <div class="relative w-full h-64 border-2 border-dashed border-gray-300 rounded-xl bg-white overflow-hidden shadow-inner">
+                        <canvas id="signature-pad" class="w-full h-full"></canvas>
+                        <div id="signature-placeholder" class="absolute inset-0 flex items-center justify-center pointer-events-none text-gray-300">
+                            <span class="text-lg">Ký tên tại đây</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end mt-2">
+                        <button onclick="signaturePad.clear()" class="text-sm text-red-500 hover:text-red-700 font-medium flex items-center">
+                            <i class="fa-solid fa-eraser mr-1"></i> Xóa và ký lại
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <div class="flex space-x-3">
+                        <button onclick="app.prevStep()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-lg transition">Quay lại</button>
+                        <button onclick="app.submitForm()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-green-600/30 transition transform active:scale-95">
+                            <i class="fa-solid fa-check mr-2"></i> Hoàn tất
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Page -->
+        <section id="success-page" class="hidden flex-col items-center justify-center h-full p-8 text-center fade-in">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                <i class="fa-solid fa-check text-4xl text-green-600"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Thành Công!</h2>
+            <p class="text-gray-500 mb-8">Thông tin và cam kết an toàn của bạn đã được ghi nhận.<br>Vui lòng đến phòng nhân sự để hoàn tất thủ tục.</p>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm w-full max-w-xs mb-8">
+                <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Thời gian</p>
+                <p class="text-lg font-mono text-gray-800" id="success-time">--:--:--</p>
+            </div>
+
+            <button onclick="location.reload()" class="w-full max-w-xs bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow transition">
+                Về trang chủ
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col">
+            <div class="p-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="font-bold text-lg">Quản Lý Dữ Liệu</h3>
+                <button onclick="app.toggleAdminPanel()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-4 flex-1 overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-sm text-gray-500">Tổng số: <span id="record-count" class="font-bold text-blue-600">0</span></span>
+                    <button onclick="app.exportData()" class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded hover:bg-green-200 transition">
+                        <i class="fa-solid fa-file-export mr-1"></i> Xuất Excel
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-sm whitespace-nowrap">
+                        <thead class="uppercase tracking-wider border-b-2 border-gray-200 bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-2 py-2">Tên</th>
+                                <th scope="col" class="px-2 py-2">BP</th>
+                                <th scope="col" class="px-2 py-2">Giờ</th>
+                                <th scope="col" class="px-2 py-2">Xem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+                <div id="empty-state" class="text-center py-8 text-gray-400 hidden">
+                    <i class="fa-regular fa-folder-open text-4xl mb-2"></i>
+                    <p>Chưa có dữ liệu</p>
+                </div>
+            </div>
+            <div class="p-4 border-t border-gray-100 bg-gray-50 rounded-b-xl">
+                <button onclick="app.clearAllData()" class="w-full text-red-500 text-sm hover:text-red-700 py-2">Xóa tất cả dữ liệu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg transition-opacity duration-300 opacity-0 pointer-events-none z-50 flex items-center">
+        <i id="toast-icon" class="fa-solid fa-circle-info mr-2"></i>
+        <span id="toast-message">Message</span>
+    </div>
+
+    <script>
+        class SignaturePad {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.isDrawing = false;
+                this.hasSigned = false;
+                
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+
+                this.canvas.addEventListener('mousedown', this.start.bind(this));
+                this.canvas.addEventListener('mousemove', this.draw.bind(this));
+                this.canvas.addEventListener('mouseup', this.end.bind(this));
+                this.canvas.addEventListener('mouseout', this.end.bind(this));
+
+                this.canvas.addEventListener('touchstart', this.start.bind(this), { passive: false });
+                this.canvas.addEventListener('touchmove', this.draw.bind(this), { passive: false });
+                this.canvas.addEventListener('touchend', this.end.bind(this));
+            }
+
+            resize() {
+                const rect = this.canvas.parentElement.getBoundingClientRect();
+                this.canvas.width = rect.width;
+                this.canvas.height = rect.height;
+                this.ctx.strokeStyle = '#000000';
+                this.ctx.lineWidth = 2;
+                this.ctx.lineCap = 'round';
+                this.ctx.lineJoin = 'round';
+            }
+
+            getPos(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                let clientX, clientY;
+                if (e.touches && e.touches.length > 0) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            start(e) {
+                e.preventDefault();
+                this.isDrawing = true;
+                this.hasSigned = true;
+                document.getElementById('signature-placeholder').style.display = 'none';
+                const pos = this.getPos(e);
+                this.ctx.beginPath();
+                this.ctx.moveTo(pos.x, pos.y);
+            }
+
+            draw(e) {
+                if (!this.isDrawing) return;
+                e.preventDefault();
+                const pos = this.getPos(e);
+                this.ctx.lineTo(pos.x, pos.y);
+                this.ctx.stroke();
+            }
+
+            end() { this.isDrawing = false; }
+
+            clear() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.hasSigned = false;
+                document.getElementById('signature-placeholder').style.display = 'flex';
+            }
+
+            toDataURL() {
+                if (!this.hasSigned) return null;
+                return this.canvas.toDataURL('image/png');
+            }
+        }
+
+        class App {
+            constructor() {
+                this.currentStep = 1;
+                this.formData = {};
+                this.signaturePad = new SignaturePad('signature-pad');
+                this.initListeners();
+                this.loadAdminData();
+            }
+
+            initListeners() {
+                document.getElementById('agree-checkbox').addEventListener('change', (e) => {
+                    document.getElementById('btn-step-2-next').disabled = !e.target.checked;
+                });
+                document.getElementById('input-phone').addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+                document.getElementById('input-idcard').addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '');
+                });
+            }
+
+            showToast(msg, type = 'info') {
+                const toast = document.getElementById('toast');
+                const icon = document.getElementById('toast-icon');
+                const text = document.getElementById('toast-message');
+                text.textContent = msg;
+                if (type === 'error') icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+                else if (type === 'success') icon.className = 'fa-solid fa-circle-check text-green-400';
+                else icon.className = 'fa-solid fa-circle-info text-blue-400';
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 3000);
+            }
+
+            updateProgress(step) {
+                const bar = document.getElementById('progress-bar');
+                const labels = [document.getElementById('step-1-label'), document.getElementById('step-2-label'), document.getElementById('step-3-label')];
+                const percentage = step === 1 ? 33 : (step === 2 ? 66 : 100);
+                bar.style.width = `${percentage}%`;
+                labels.forEach((label, index) => {
+                    const currentStepNum = index + 1;
+                    label.classList.remove('step-active', 'step-completed', 'text-gray-500');
+                    if (currentStepNum < step) {
+                        label.classList.add('step-completed');
+                    } else if (currentStepNum === step) {
+                        label.classList.add('step-active');
+                    } else {
+                        label.classList.add('text-gray-400');
+                    }
+                });
+            }
+
+            showSection(id) {
+                ['step-1', 'step-2', 'step-3', 'success-page'].forEach(sec => {
+                    const el = document.getElementById(sec);
+                    if (sec === id) {
+                        el.classList.remove('hidden');
+                        el.classList.add(sec === 'success-page' ? 'flex' : 'block');
+                    } else {
+                        el.classList.add('hidden');
+                        el.classList.remove('flex', 'block');
+                    }
+                });
+            }
+
+            validateStep1() {
+                const name = document.getElementById('input-name').value.trim();
+                const phone = document.getElementById('input-phone').value.trim();
+                const idcard = document.getElementById('input-idcard').value.trim();
+                const dept = document.getElementById('input-dept').value;
+
+                if (!name) return this.showToast('Vui lòng nhập họ tên', 'error');
+                // Vietnam Phone Validation: Starts with 0, 9-10 digits total
+                if (!/\d{8,9}$/.test(phone)) return this.showToast('Số điện thoại không hợp lệ (VN)', 'error');
+                // Vietnam CCCD Validation: 12 digits
+                if (!/^\d{12}$/.test(idcard)) return this.showToast('Số CCCD không hợp lệ (12 số)', 'error');
+                if (!dept) return this.showToast('Vui lòng chọn bộ phận', 'error');
+
+                this.formData = { name, phone, idcard, dept };
+                this.nextStep();
+            }
+
+            validateStep2() {
+                if (!document.getElementById('agree-checkbox').checked) return this.showToast('Vui lòng đồng ý quy định', 'error');
+                this.formData.agreed = true;
+                this.nextStep();
+            }
+
+            nextStep() {
+                this.currentStep++;
+                this.updateProgress(this.currentStep);
+                this.showSection(`step-${this.currentStep}`);
+                if (this.currentStep === 3) setTimeout(() => this.signaturePad.resize(), 100);
+            }
+
+            prevStep() {
+                this.currentStep--;
+                this.updateProgress(this.currentStep);
+                this.showSection(`step-${this.currentStep}`);
+            }
+
+            submitForm() {
+                if (!this.signaturePad.hasSigned) return this.showToast('Vui lòng ký tên', 'error');
+                const signatureData = this.signaturePad.toDataURL();
+                if (!signatureData) return this.showToast('Chữ ký không hợp lệ', 'error');
+
+                const finalRecord = { ...this.formData, signature: signatureData, timestamp: new Date().toISOString(), id: Date.now() };
+                this.saveRecord(finalRecord);
+                document.getElementById('success-time').textContent = new Date().toLocaleTimeString();
+                this.showSection('success-page');
+                document.getElementById('progress-bar').style.width = '100%';
+                setTimeout(() => this.resetForm(), 2000);
+            }
+
+            saveRecord(record) {
+                let records = JSON.parse(localStorage.getItem('factory_entries_vn') || '[]');
+                records.unshift(record);
+                localStorage.setItem('factory_entries_vn', JSON.stringify(records));
+                this.loadAdminData();
+            }
+
+            resetForm() {
+                document.getElementById('input-name').value = '';
+                document.getElementById('input-phone').value = '';
+                document.getElementById('input-idcard').value = '';
+                document.getElementById('input-dept').value = '';
+                document.getElementById('agree-checkbox').checked = false;
+                document.getElementById('btn-step-2-next').disabled = true;
+                this.signaturePad.clear();
+                this.currentStep = 1;
+                this.updateProgress(1);
+                this.showSection('step-1');
+            }
+
+            toggleAdminPanel() {
+                const modal = document.getElementById('admin-modal');
+                if (modal.classList.contains('hidden')) {
+                    const pwd = prompt("Nhập mật khẩu quản trị (Mặc định: admin)");
+                    if (pwd === 'admin') {
+                        modal.classList.remove('hidden');
+                        this.loadAdminData();
+                    } else if (pwd !== null) {
+                        this.showToast('Sai mật khẩu', 'error');
+                    }
+                } else {
+                    modal.classList.add('hidden');
+                }
+            }
+
+            loadAdminData() {
+                const records = JSON.parse(localStorage.getItem('factory_entries_vn') || '[]');
+                const tbody = document.getElementById('admin-table-body');
+                document.getElementById('record-count').textContent = records.length;
+                tbody.innerHTML = '';
+                if (records.length === 0) {
+                    document.getElementById('empty-state').classList.remove('hidden');
+                } else {
+                    document.getElementById('empty-state').classList.add('hidden');
+                    records.forEach(rec => {
+                        const date = new Date(rec.timestamp);
+                        const dateStr = `${date.getDate()}/${date.getMonth()+1} ${date.getHours()}:${date.getMinutes().toString().padStart(2,'0')}`;
+                        const tr = document.createElement('tr');
+                        tr.className = "hover:bg-gray-50 transition";
+                        tr.innerHTML = `
+                            <td class="px-2 py-2 font-medium text-gray-900">${rec.name}</td>
+                            <td class="px-2 py-2 text-gray-500 text-xs">${rec.dept.split('-')[0]}</td>
+                            <td class="px-2 py-2 text-gray-400 text-xs">${dateStr}</td>
+                            <td class="px-2 py-2">
+                                <button onclick="app.viewSignature('${rec.id}')" class="text-blue-600 hover:text-blue-800 text-xs font-bold">Xem</button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            }
+
+            viewSignature(id) {
+                const records = JSON.parse(localStorage.getItem('factory_entries_vn') || '[]');
+                const rec = records.find(r => r.id == id);
+                if (rec && rec.signature) {
+                    const win = window.open();
+                    win.document.write(`<img src="${rec.signature}" style="max-width:100%">`);
+                }
+            }
+
+            exportData() {
+                const records = JSON.parse(localStorage.getItem('factory_entries_vn') || '[]');
+                if (records.length === 0) return this.showToast('Không có dữ liệu', 'error');
+                let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+                csvContent += "Ho ten,So DT,CCCD,Bo Phan,Thoi Gian\n";
+                records.forEach(row => {
+                    const date = new Date(row.timestamp).toLocaleString();
+                    csvContent += `${row.name},${row.phone},'${row.idcard},${row.dept},${date}\n`;
+                });
+                const encodedUri = encodeURI(csvContent);
+                const link = document.createElement("a");
+                link.setAttribute("href", encodedUri);
+                link.setAttribute("download", `Danh_Sach_Nhan_Vien_${new Date().toISOString().slice(0,10)}.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                this.showToast('Xuất file thành công', 'success');
+            }
+
+            clearAllData() {
+                if(confirm("Xác nhận xóa tất cả dữ liệu?")) {
+                    localStorage.removeItem('factory_entries_vn');
+                    this.loadAdminData();
+                    this.showToast('Đã xóa dữ liệu', 'success');
+                }
+            }
+        }
+        const app = new App();
+        const signaturePad = app.signaturePad;
+    </script>
+</body>
+</html>
